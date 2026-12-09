@@ -20,6 +20,8 @@ The whole server is [src/index.ts](src/index.ts).
 
 See [overwing.ai/security](https://overwing.ai/security) and [overwing.ai/privacy](https://overwing.ai/privacy): what is stored, who processes it, how to turn storage off (`store: false`, `store_inputs`, `retention_days`), and how to restrict a key to running checks (`scope: "evaluate"`).
 
+Give an agent the narrowest key that does its job. An agent that only reads what Overwing Radar found should be given a key of scope `radar_read`, which can read status, incidents, responses and surfaces and cannot change anything or read the settings or the decoys. A key of scope `swarm` can only send Radar events, and one of scope `respond` can only report what a responder did. The API checks the scope on every call; this package cannot widen it.
+
 ## Supported versions
 
 Only the latest release on npm receives fixes.

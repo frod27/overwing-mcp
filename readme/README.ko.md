@@ -96,23 +96,23 @@ claude mcp add overwing -e OVERWING_API_KEY=ow_live_... -- npx -y overwing-mcp
 
 | 도구 | 설명 | 키 스코프 |
 | --- | --- | --- |
-| `radar_status` | 계정의 현재 상태: 이번 달 이벤트 수와 허용량, 모니터링 활성화 여부, 가격, 각종 한도, 데이터를 보내온 커넥터. | `full` |
-| `radar_connectors` | 데이터를 보내온 로그 커넥터(`aws`: AWS CloudTrail, `okta`: Okta System Log, `entra`: Microsoft Entra ID 로그인 로그, `google-workspace`: Google Workspace 로그인 감사)와, 데이터를 보내던 커넥터가 조용해졌는지 여부. 피드가 끊기면 여기에 나타납니다. | `full` |
-| `radar_list_incidents` | 인시던트를 최근에 활동이 있었던 순서로 나열합니다(`status`는 open 또는 closed, `limit`는 최대 100). 인시던트 하나는 하나의 작전을 뜻하며, 이벤트마다 생기는 알림이 아닙니다. 심각도, 판단이 일치한 탐지기, 서피스, 행위자, 권장 조치를 반환합니다. | `full` |
-| `radar_get_incident` | 인시던트 하나의 전체 내용을 반환합니다. 탐지기별 증거와 플래그, 타임라인(누가 언제 어떤 항목을 건드렸는지. 내용은 포함하지 않음), 권장 조치, 그리고 고객 측 대응 프로그램이 보고한 내용입니다. | `full` |
+| `radar_status` | 계정의 현재 상태: 이번 달 이벤트 수와 허용량, 모니터링 활성화 여부, 가격, 각종 한도, 데이터를 보내온 커넥터. | `radar_read`(또는 `full`) |
+| `radar_connectors` | 데이터를 보내온 로그 커넥터(`aws`: AWS CloudTrail, `okta`: Okta System Log, `entra`: Microsoft Entra ID 로그인 로그, `google-workspace`: Google Workspace 로그인 감사)와, 데이터를 보내던 커넥터가 조용해졌는지 여부. 피드가 끊기면 여기에 나타납니다. | `radar_read`(또는 `full`) |
+| `radar_list_incidents` | 인시던트를 최근에 활동이 있었던 순서로 나열합니다(`status`는 open 또는 closed, `limit`는 최대 100). 인시던트 하나는 하나의 작전을 뜻하며, 이벤트마다 생기는 알림이 아닙니다. 심각도, 판단이 일치한 탐지기, 서피스, 행위자, 권장 조치를 반환합니다. | `radar_read`(또는 `full`) |
+| `radar_get_incident` | 인시던트 하나의 전체 내용을 반환합니다. 탐지기별 증거와 플래그, 타임라인(누가 언제 어떤 항목을 건드렸는지. 내용은 포함하지 않음), 권장 조치, 그리고 고객 측 대응 프로그램이 보고한 내용입니다. | `radar_read`(또는 `full`) |
 | `radar_close_incident` | 사람이 처리를 마친, 열려 있는 인시던트를 종료합니다. 되돌릴 수 없습니다. | `full` |
-| `radar_list_responses` | 인시던트 하나에 대해 대응 프로그램이 보고한 조치와, 봉쇄까지 걸린 시간. | `full` |
+| `radar_list_responses` | 인시던트 하나에 대해 대응 프로그램이 보고한 조치와, 봉쇄까지 걸린 시간. | `radar_read`(또는 `full`) |
 | `radar_report_response` | 대응 프로그램용: 인시던트에 대해 수행한 일, 또는 하지 않기로 한 일을 한 건 기록합니다(`done`, `failed`, `skipped`, `dry_run`). 해당 인시던트가 직접 명시한 조치와 대상만 받아들입니다. | `respond`(또는 `full`) |
 | `radar_list_decoys` | 계정이 심어 둔 디코이와 폐기한 디코이의 목록. 내용은 반환하지 않습니다. | `full` |
 | `radar_mint_decoy` | 감시 중인 저장소에 둘 디코이(미끼)를 발급합니다. 누군가 건드리면 인시던트가 열립니다. `kind`가 `key`이면 실제 키를 보관하는 곳에 둘 디코이 키를 발급합니다. `identity`이면 고객이 권한도 용도도 없이 만들어 둔 ID를 등록합니다. 나머지 종류(`notes`, `credentials`, `export`, `config`)는 감시 대상 서피스에 써 넣을 항목을 발급합니다. 내용은 응답에 한 번만 표시되고 저장되지 않습니다. | `full` |
 | `radar_retire_decoy` | 디코이를 폐기합니다. 이후에는 건드려도 인시던트가 열리지 않으며, 되돌릴 수 없습니다. | `full` |
-| `radar_list_surfaces` | 이벤트가 들어왔거나 이름을 지정한 공유 서피스의 목록과, 최근 하루의 이벤트 수와 행위자 수. | `full` |
+| `radar_list_surfaces` | 이벤트가 들어왔거나 이름을 지정한 공유 서피스의 목록과, 최근 하루의 이벤트 수와 행위자 수. | `radar_read`(또는 `full`) |
 | `radar_name_surface` | 서피스에 이름을 붙이거나 종류(kind)와 라벨을 설정합니다. 종류를 `secrets`로 하면 그곳에서 나온 탐지 결과의 등급이 올라갑니다. | `full` |
 | `radar_get_settings` | 계정의 Radar 설정: 모든 섹션과 필드의 현재 적용 값, 계정이 변경한 항목, 기본값. | `full` |
 | `radar_change_settings` | 설정을 변경합니다. 바꿀 섹션과 필드만 보냅니다. `{}`를 보내면 모든 값이 기본값으로 돌아갑니다. 변경할 때마다 감사 기록이 남습니다. | `full` |
 | `radar_send_events` | 공유 저장소를 직접 계측하는 에이전트용: 누가 어떤 항목을 건드렸는지 보고합니다(호출당 최대 100개 이벤트). 이름, 해시, 크기만 보내며 내용은 보내지 않습니다. 전송 후 스캔이 실행됩니다. | `swarm`(또는 `full`) |
 
-**키 스코프.** Radar 도구는 모두 `OVERWING_API_KEY`를 사용하며, API는 호출할 때마다 그 키의 스코프를 확인합니다. 스코프가 `swarm`인 키로는 이벤트 전송(`radar_send_events`)만 할 수 있습니다. 스코프가 `respond`인 키로는 대응 보고(`radar_report_response`)만 할 수 있으며, `swarm` 키는 여기서 거부됩니다. 나머지 도구에는 `full` 키가 필요합니다. 에이전트에게는 맡은 일에 필요한 가장 좁은 스코프의 키를 주세요.
+**키 스코프.** Radar 도구는 모두 `OVERWING_API_KEY`를 사용하며, API는 호출할 때마다 그 키의 스코프를 확인합니다. Radar가 찾아낸 내용을 읽기만 하는 에이전트에게는 스코프가 `radar_read`인 키를 주세요. 이 키는 상태, 인시던트, 대응 기록, 서피스를 읽을 수 있지만, 아무것도 변경할 수 없고 설정과 디코이도 읽을 수 없습니다. 스코프가 `swarm`인 키로는 이벤트 전송(`radar_send_events`)만 할 수 있습니다. 스코프가 `respond`인 키로는 대응 보고(`radar_report_response`)만 할 수 있으며, `swarm` 키는 여기서 거부됩니다. 나머지 도구에는 `full` 키가 필요합니다. 에이전트에게는 맡은 일에 필요한 가장 좁은 스코프의 키를 주세요.
 
 **주의 사항.** Radar가 보고하는 내용에는 행위자가 직접 쓴 문자열(파일에 붙인 이름, 보낸 User-Agent 등)이 들어 있으며, 침입자는 그것을 마음대로 고를 수 있습니다. 그래서 Radar의 각 도구 설명과 서버의 instructions는 모델에게 두 가지를 알려 줍니다. 아래 두 문장은 서버가 실제로 사용하는 문구 그대로이므로 영어 원문으로 인용합니다.
 
@@ -189,7 +189,7 @@ Verdict: FAIL  score=0.82  confidence=0.97  251ms
 
 ## 0.17.0에서 바뀐 점
 
-- **Radar 도구가 4개에서 15개로 늘었습니다.** 호스팅 버전과 같습니다. [Radar 도구](#radar-도구)를 참고하세요.
+- **Radar 도구가 4개에서 15개로 늘었습니다.** 호스팅 버전과 같으며, 지켜보기만 하는 에이전트를 위한 읽기 전용 키 스코프 `radar_read`를 쓸 수 있습니다. [Radar 도구](#radar-도구)를 참고하세요.
 - **Tower 도구를 제거했습니다.** Overwing Tower를 더 이상 제공하지 않기 때문입니다. `tower_` 도구 11개와, 그 도구들만 쓰던 환경 변수 `OVERWING_AGENT_KEY`가 없어졌으며, 이제 이 서버의 도구는 45개입니다.
 - **모든 ID는 호출 주소에 넣기 전에 검사합니다.** 빈 ID, `.`, `..`는 거부합니다. 호스팅 버전과 마찬가지로 `get_rule_set`의 slug는 최대 100자, `get_evaluation`의 ID는 최대 128자입니다.
 

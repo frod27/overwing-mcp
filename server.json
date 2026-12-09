@@ -21,7 +21,7 @@
       "environmentVariables": [
         {
           "name": "OVERWING_API_KEY",
-          "description": "Overwing organization key (ow_live_...). Optional: evaluate and atlas_lookup work without it, 10 a day each. Needed for higher limits, rule sets and the fifteen radar_ tools (a key of scope swarm may send events, one of scope respond may report responses, the rest need a full key). Get one at https://overwing.ai/login or POST https://overwing.ai/api/v1/signup",
+          "description": "Overwing organization key (ow_live_...). Optional: evaluate and atlas_lookup work without it, 10 a day each. Needed for higher limits, rule sets and the fifteen radar_ tools. An agent that only reads what Radar found should be given a key of scope radar_read, which can read status, incidents, responses and surfaces and cannot change anything or read the settings or the decoys; a key of scope swarm may send events, one of scope respond may report responses, and the rest need a full key. Get one at https://overwing.ai/login or POST https://overwing.ai/api/v1/signup",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

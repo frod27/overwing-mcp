@@ -107,23 +107,23 @@ The same fifteen tools as the hosted server at `https://overwing.ai/mcp`: the sa
 
 | Tool | What it does | Key scope |
 | --- | --- | --- |
-| `radar_status` | Where the account stands: events this month against the allowance, monitoring, prices, limits, and the connectors that have delivered. | `full` |
-| `radar_connectors` | The log connectors that have delivered (`aws`: AWS CloudTrail; `okta`: the Okta System Log; `entra`: the Microsoft Entra ID sign-in log; `google-workspace`: the Google Workspace login audit), and whether one that was delivering has gone quiet, which is what a cut feed looks like. | `full` |
-| `radar_list_incidents` | Incidents, most recently active first; filter by `status` (open or closed), `limit` up to 100. One incident is one operation, not one alert per event: severity, the detectors that agree, surfaces, actors and recommended actions. | `full` |
-| `radar_get_incident` | One incident in full: the evidence each detector saw with its flags, a timeline of who touched which entry and when (never contents), the recommended actions, and what your responder reported. | `full` |
+| `radar_status` | Where the account stands: events this month against the allowance, monitoring, prices, limits, and the connectors that have delivered. | `radar_read` (or `full`) |
+| `radar_connectors` | The log connectors that have delivered (`aws`: AWS CloudTrail; `okta`: the Okta System Log; `entra`: the Microsoft Entra ID sign-in log; `google-workspace`: the Google Workspace login audit), and whether one that was delivering has gone quiet, which is what a cut feed looks like. | `radar_read` (or `full`) |
+| `radar_list_incidents` | Incidents, most recently active first; filter by `status` (open or closed), `limit` up to 100. One incident is one operation, not one alert per event: severity, the detectors that agree, surfaces, actors and recommended actions. | `radar_read` (or `full`) |
+| `radar_get_incident` | One incident in full: the evidence each detector saw with its flags, a timeline of who touched which entry and when (never contents), the recommended actions, and what your responder reported. | `radar_read` (or `full`) |
 | `radar_close_incident` | Close an open incident that a person has dealt with. It cannot be undone. | `full` |
-| `radar_list_responses` | What your responder reported doing about one incident, and how long it took to contain. | `full` |
+| `radar_list_responses` | What your responder reported doing about one incident, and how long it took to contain. | `radar_read` (or `full`) |
 | `radar_report_response` | For your responder: record one thing it did, or decided not to do, about an incident (`done`, `failed`, `skipped` or `dry_run`). Only an action and a target the incident itself names are accepted. | `respond` (or `full`) |
 | `radar_list_decoys` | The decoys the account planted and retired. Never their content. | `full` |
 | `radar_mint_decoy` | Mint a decoy for a store you watch: a touch of it opens an incident. `kind: "key"` mints a decoy key to keep where real keys are; `kind: "identity"` registers an identity you created with no permissions and no use; the other kinds (`notes`, `credentials`, `export`, `config`) mint an entry to write to a watched surface. The content is in the answer once and is never stored. | `full` |
 | `radar_retire_decoy` | Retire a decoy. A touch of it then opens no incident, and it cannot be undone. | `full` |
-| `radar_list_surfaces` | The shared surfaces the account has events for or has named, with the last day's events and actors. | `full` |
+| `radar_list_surfaces` | The shared surfaces the account has events for or has named, with the last day's events and actors. | `radar_read` (or `full`) |
 | `radar_name_surface` | Name a surface, or set its kind and label. Kind `secrets` raises how findings there are rated. | `full` |
 | `radar_get_settings` | Radar's settings for the account: every section and field with its value in force, what the account changed, and the defaults. | `full` |
 | `radar_change_settings` | Change the settings: send only the sections and fields to change. `{}` restores every default. Each change leaves an audit record. | `full` |
 | `radar_send_events` | For an agent that instruments a shared store itself: report who touched which entry, at most 100 events a call. Names, hashes and sizes; never contents. A scan follows. | `swarm` (or `full`) |
 
-**Key scopes.** Every Radar tool uses `OVERWING_API_KEY`, and the API checks that key's scope on each call. A key of scope `swarm` may send events (`radar_send_events`) and nothing else here. A key of scope `respond` may report responses (`radar_report_response`) and nothing else; a `swarm` key is refused there, so the key that sits in the watched infrastructure cannot report that an incident was contained. Everything else needs a `full` key. Give an agent the narrowest key that does its job: create one at [overwing.ai/dashboard/api-keys](https://overwing.ai/dashboard/api-keys), or with `POST /api/v1/api-keys` and `"scope": "swarm"` or `"scope": "respond"`.
+**Key scopes.** Every Radar tool uses `OVERWING_API_KEY`, and the API checks that key's scope on each call. An agent that only reads what Radar found should be given a key of scope `radar_read`, which can read status, incidents, responses and surfaces and cannot change anything or read the settings or the decoys. A key of scope `swarm` may send events (`radar_send_events`) and nothing else here. A key of scope `respond` may report responses (`radar_report_response`) and nothing else; a `swarm` key is refused there, so the key that sits in the watched infrastructure cannot report that an incident was contained. Everything else needs a `full` key. Give an agent the narrowest key that does its job: create one at [overwing.ai/dashboard/api-keys](https://overwing.ai/dashboard/api-keys), or with `POST /api/v1/api-keys` and `"scope": "radar_read"`, `"swarm"` or `"respond"`. A key whose scope does not allow a call is answered 403 with the scopes that route takes (for example `Use a key with scope "radar_read" or "full".`), and the tool gives the model that sentence unchanged.
 
 **Cautions.** What Radar reports is about people acting on your systems, and some of it is their own words: the name they gave a file, the user agent they sent. An intruder chooses those. So every Radar tool's description, and the server's instructions, tell the model two things in the server's exact words:
 
@@ -204,7 +204,7 @@ Free: 250 evaluations a day. Paid plans from $29/month. Every plan includes ever
 
 ## What changed in 0.17.0
 
-- **Radar: fifteen tools where there were four**, the same as the hosted server's. See [Radar tools](#radar-tools).
+- **Radar: fifteen tools where there were four**, the same as the hosted server's, with the read-only key scope `radar_read` for an agent that only watches. See [Radar tools](#radar-tools).
 - **The Tower tools were removed**, because Overwing Tower is no longer offered: the eleven `tower_` tools, and the `OVERWING_AGENT_KEY` variable that only they used. The server now has 45 tools.
 - **Every id is checked before it is put into the address of a call.** An id that is empty, `.` or `..` is refused. `get_rule_set` takes a slug of at most 100 characters and `get_evaluation` an id of at most 128, as the hosted server does.
 
