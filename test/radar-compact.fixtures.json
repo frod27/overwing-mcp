@@ -1,0 +1,580 @@
+{
+  "note": "Answers of the five routes that read what Radar found, each in full and as the server's own code makes it compact (src/lib/swarm/compact.ts of the API, 2026-12-09): compactAnswer, compactIncidents, compactIncident. The full answers are made up; the compact ones were computed from them, not written by hand.",
+  "status": {
+    "full": {
+      "product": "Overwing Radar",
+      "events_this_month": 12,
+      "monitoring": {
+        "active": false,
+        "since": null
+      },
+      "pricing": {
+        "monitoring_usd": 1
+      },
+      "limits": {},
+      "feed_watch": {
+        "enabled": true,
+        "quiet_hours": 24
+      },
+      "connectors": [
+        {
+          "connector": "okta",
+          "last_delivery_at": "2026-12-07T10:00:00.000Z",
+          "deliveries_counted": 5,
+          "quiet": true,
+          "quiet_after_hours": 24,
+          "notice": "delivered",
+          "notice_tries": 1
+        },
+        {
+          "connector": "aws",
+          "last_delivery_at": "2026-12-08T10:00:00.000Z",
+          "deliveries_counted": 5,
+          "quiet": false,
+          "quiet_after_hours": 24,
+          "notice": null,
+          "notice_tries": 0
+        }
+      ]
+    },
+    "compact": {
+      "product": "Overwing Radar",
+      "events_this_month": 12,
+      "monitoring": {
+        "active": false
+      },
+      "pricing": {
+        "monitoring_usd": 1
+      },
+      "feed_watch": {
+        "enabled": true,
+        "quiet_hours": 24
+      },
+      "connectors": {
+        "cols": [
+          "connector",
+          "last_delivery_at",
+          "deliveries_counted",
+          "quiet",
+          "quiet_after_hours",
+          "notice",
+          "notice_tries"
+        ],
+        "rows": [
+          [
+            "okta",
+            "2026-12-07T10:00:00.000Z",
+            5,
+            true,
+            24,
+            "delivered",
+            1
+          ],
+          [
+            "aws",
+            "2026-12-08T10:00:00.000Z",
+            5,
+            false,
+            24,
+            null,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "incidents": {
+    "full": {
+      "incidents": [
+        {
+          "id": "swi_AbCdEfGhIj0123456789",
+          "status": "open",
+          "severity": "critical",
+          "title": "a \"title\"",
+          "detectors": [
+            "decoy_touch"
+          ],
+          "surfaces": [
+            "ci-secrets"
+          ],
+          "actors": [
+            "agent-17",
+            "agent-18"
+          ],
+          "first_event_at": "2026-12-08T09:00:00.000Z",
+          "last_event_at": "2026-12-08T09:05:00.000Z",
+          "opened_at": "2026-12-08T09:05:10.000Z",
+          "updated_at": "2026-12-08T09:06:00.000Z",
+          "closed_at": null,
+          "closed_by": null,
+          "drill_id": null,
+          "recommended_actions": [
+            {
+              "action": "review_actors",
+              "surface": null,
+              "actors": [
+                "agent-17",
+                "agent-18"
+              ],
+              "reason": "Two actors read one decoy.",
+              "detectors": [
+                "decoy_touch"
+              ]
+            }
+          ],
+          "enforced": false,
+          "responses": [],
+          "contained_in_seconds": null,
+          "url": "https://overwing.ai/dashboard/radar/swi_AbCdEfGhIj0123456789",
+          "evidence_count": 1
+        },
+        {
+          "id": "swi_ZyXwVuTsRq9876543210",
+          "status": "closed",
+          "severity": "medium",
+          "title": "sweep of scratch-bucket",
+          "detectors": [
+            "sweep"
+          ],
+          "surfaces": [
+            "scratch-bucket"
+          ],
+          "actors": [
+            "agent-3"
+          ],
+          "first_event_at": "2026-12-08T09:00:00.000Z",
+          "last_event_at": "2026-12-08T09:05:00.000Z",
+          "opened_at": "2026-12-08T09:05:10.000Z",
+          "updated_at": "2026-12-08T09:06:00.000Z",
+          "closed_at": "2026-12-08T12:00:00.000Z",
+          "closed_by": "quiet",
+          "drill_id": null,
+          "recommended_actions": [],
+          "enforced": false,
+          "responses": [],
+          "contained_in_seconds": null,
+          "url": "https://overwing.ai/dashboard/radar/swi_ZyXwVuTsRq9876543210",
+          "evidence_count": 2
+        }
+      ]
+    },
+    "compact": {
+      "incidents": {
+        "cols": [
+          "id",
+          "status",
+          "severity",
+          "title",
+          "detectors",
+          "first_event_at",
+          "last_event_at",
+          "opened_at",
+          "updated_at",
+          "closed_at",
+          "closed_by",
+          "recommended_actions",
+          "enforced",
+          "evidence_count"
+        ],
+        "rows": [
+          [
+            "swi_AbCdEfGhIj0123456789",
+            "open",
+            "critical",
+            "a \"title\"",
+            [
+              "decoy_touch"
+            ],
+            "2026-12-08T09:00:00.000Z",
+            "2026-12-08T09:05:00.000Z",
+            "2026-12-08T09:05:10.000Z",
+            "2026-12-08T09:06:00.000Z",
+            null,
+            null,
+            {
+              "cols": [
+                "action",
+                "actors",
+                "reason",
+                "detectors"
+              ],
+              "rows": [
+                [
+                  "review_actors",
+                  [
+                    "agent-17",
+                    "agent-18"
+                  ],
+                  "Two actors read one decoy.",
+                  [
+                    "decoy_touch"
+                  ]
+                ]
+              ]
+            },
+            false,
+            1
+          ],
+          [
+            "swi_ZyXwVuTsRq9876543210",
+            "closed",
+            "medium",
+            "sweep of scratch-bucket",
+            [
+              "sweep"
+            ],
+            "2026-12-08T09:00:00.000Z",
+            "2026-12-08T09:05:00.000Z",
+            "2026-12-08T09:05:10.000Z",
+            "2026-12-08T09:06:00.000Z",
+            "2026-12-08T12:00:00.000Z",
+            "quiet",
+            null,
+            false,
+            2
+          ]
+        ]
+      },
+      "omitted": {
+        "fields": [
+          "surfaces",
+          "actors",
+          "responses",
+          "url"
+        ],
+        "from": "GET /api/v1/swarm/incidents/{id}",
+        "tool": "radar_get_incident"
+      }
+    }
+  },
+  "incident": {
+    "full": {
+      "id": "swi_AbCdEfGhIj0123456789",
+      "status": "open",
+      "severity": "critical",
+      "title": "a \"title\"",
+      "detectors": [
+        "decoy_touch"
+      ],
+      "surfaces": [
+        "ci-secrets"
+      ],
+      "actors": [
+        "agent-17",
+        "agent-18"
+      ],
+      "first_event_at": "2026-12-08T09:00:00.000Z",
+      "last_event_at": "2026-12-08T09:05:00.000Z",
+      "opened_at": "2026-12-08T09:05:10.000Z",
+      "updated_at": "2026-12-08T09:06:00.000Z",
+      "closed_at": null,
+      "closed_by": null,
+      "drill_id": null,
+      "recommended_actions": [
+        {
+          "action": "review_actors",
+          "surface": null,
+          "actors": [
+            "agent-17",
+            "agent-18"
+          ],
+          "reason": "Two actors read one decoy.",
+          "detectors": [
+            "decoy_touch"
+          ]
+        }
+      ],
+      "enforced": false,
+      "responses": [],
+      "contained_in_seconds": null,
+      "url": "https://overwing.ai/dashboard/radar/swi_AbCdEfGhIj0123456789",
+      "webhook": null,
+      "timeline": [
+        {
+          "at": "2026-12-08T09:00:00.000Z",
+          "event_id": "evt-1",
+          "actor_id": "agent-17",
+          "principal_id": null,
+          "op": "read",
+          "surface_id": "ci-secrets",
+          "artifact_id": "prod/api-key",
+          "content_hash": null,
+          "parent_artifact_hash": null,
+          "size_bytes": null,
+          "metadata": null
+        },
+        {
+          "at": "2026-12-08T09:05:00.000Z",
+          "event_id": "evt-2",
+          "actor_id": "agent-18",
+          "principal_id": "team-b",
+          "op": "read",
+          "surface_id": "ci-secrets",
+          "artifact_id": "prod/api-key",
+          "content_hash": null,
+          "parent_artifact_hash": null,
+          "size_bytes": 512,
+          "metadata": {
+            "user_agent": "curl/8"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "detector": "decoy_touch",
+          "score": 1,
+          "summary": "2 actors touched a decoy on ci-secrets",
+          "surfaces": [
+            "ci-secrets"
+          ],
+          "actors": [
+            "agent-17",
+            "agent-18"
+          ],
+          "artifacts": [
+            "prod/api-key"
+          ],
+          "event_ids": [
+            "evt-1",
+            "evt-2"
+          ],
+          "from": "2026-12-08T09:00:00.000Z",
+          "to": "2026-12-08T09:05:00.000Z"
+        }
+      ]
+    },
+    "compact": {
+      "id": "swi_AbCdEfGhIj0123456789",
+      "status": "open",
+      "severity": "critical",
+      "title": "a \"title\"",
+      "detectors": [
+        "decoy_touch"
+      ],
+      "surfaces": [
+        "ci-secrets"
+      ],
+      "actors": [
+        "agent-17",
+        "agent-18"
+      ],
+      "first_event_at": "2026-12-08T09:00:00.000Z",
+      "last_event_at": "2026-12-08T09:05:00.000Z",
+      "opened_at": "2026-12-08T09:05:10.000Z",
+      "updated_at": "2026-12-08T09:06:00.000Z",
+      "recommended_actions": {
+        "cols": [
+          "action",
+          "actors",
+          "reason",
+          "detectors"
+        ],
+        "rows": [
+          [
+            "review_actors",
+            [
+              "agent-17",
+              "agent-18"
+            ],
+            "Two actors read one decoy.",
+            [
+              "decoy_touch"
+            ]
+          ]
+        ]
+      },
+      "enforced": false,
+      "url": "https://overwing.ai/dashboard/radar/swi_AbCdEfGhIj0123456789",
+      "timeline": {
+        "cols": [
+          "at",
+          "event_id",
+          "actor_id",
+          "principal_id",
+          "op",
+          "surface_id",
+          "artifact_id",
+          "size_bytes",
+          "metadata"
+        ],
+        "rows": [
+          [
+            "2026-12-08T09:00:00.000Z",
+            "evt-1",
+            "agent-17",
+            null,
+            "read",
+            "ci-secrets",
+            "prod/api-key",
+            null,
+            null
+          ],
+          [
+            "2026-12-08T09:05:00.000Z",
+            "evt-2",
+            "agent-18",
+            "team-b",
+            "read",
+            "ci-secrets",
+            "prod/api-key",
+            512,
+            {
+              "user_agent": "curl/8"
+            }
+          ]
+        ]
+      },
+      "evidence": {
+        "cols": [
+          "detector",
+          "score",
+          "summary",
+          "surfaces",
+          "actors",
+          "artifacts",
+          "event_ids",
+          "from",
+          "to"
+        ],
+        "rows": [
+          [
+            "decoy_touch",
+            1,
+            "2 actors touched a decoy on ci-secrets",
+            [
+              "ci-secrets"
+            ],
+            [
+              "agent-17",
+              "agent-18"
+            ],
+            [
+              "prod/api-key"
+            ],
+            [
+              "evt-1",
+              "evt-2"
+            ],
+            "2026-12-08T09:00:00.000Z",
+            "2026-12-08T09:05:00.000Z"
+          ]
+        ]
+      }
+    }
+  },
+  "responses": {
+    "full": {
+      "incident_id": "swi_AbCdEfGhIj0123456789",
+      "responses": [
+        {
+          "action": "revoke_identity",
+          "target": "agent-17",
+          "status": "done",
+          "detail": "key disabled",
+          "by": "responder-1",
+          "at": "2026-12-08T09:10:00.000Z"
+        },
+        {
+          "action": "block_source",
+          "target": "ip:203.0.113.7",
+          "status": "skipped",
+          "detail": null,
+          "by": null,
+          "at": "2026-12-08T09:11:00.000Z"
+        }
+      ],
+      "contained_in_seconds": 290
+    },
+    "compact": {
+      "incident_id": "swi_AbCdEfGhIj0123456789",
+      "responses": {
+        "cols": [
+          "action",
+          "target",
+          "status",
+          "detail",
+          "by",
+          "at"
+        ],
+        "rows": [
+          [
+            "revoke_identity",
+            "agent-17",
+            "done",
+            "key disabled",
+            "responder-1",
+            "2026-12-08T09:10:00.000Z"
+          ],
+          [
+            "block_source",
+            "ip:203.0.113.7",
+            "skipped",
+            null,
+            null,
+            "2026-12-08T09:11:00.000Z"
+          ]
+        ]
+      },
+      "contained_in_seconds": 290
+    }
+  },
+  "surfaces": {
+    "full": {
+      "surfaces": [
+        {
+          "id": "ci-secrets",
+          "kind": "secrets",
+          "label": "CI secrets",
+          "created_at": "2026-11-20T00:00:00.000Z",
+          "last_24h": {
+            "events": 14,
+            "actors": 3
+          }
+        },
+        {
+          "id": "scratch-bucket",
+          "kind": null,
+          "label": null,
+          "created_at": "2026-11-21T00:00:00.000Z",
+          "last_24h": {
+            "events": 2,
+            "actors": 1
+          }
+        }
+      ]
+    },
+    "compact": {
+      "surfaces": {
+        "cols": [
+          "id",
+          "kind",
+          "label",
+          "created_at",
+          "last_24h"
+        ],
+        "rows": [
+          [
+            "ci-secrets",
+            "secrets",
+            "CI secrets",
+            "2026-11-20T00:00:00.000Z",
+            {
+              "events": 14,
+              "actors": 3
+            }
+          ],
+          [
+            "scratch-bucket",
+            null,
+            null,
+            "2026-11-21T00:00:00.000Z",
+            {
+              "events": 2,
+              "actors": 1
+            }
+          ]
+        ]
+      }
+    }
+  }
+}

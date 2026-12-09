@@ -1,6 +1,6 @@
 {
   "name": "overwing-mcp",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "Overwing MCP server: Radar, swarm defense for shared infrastructure, detects coordination across agents on the stores they share and a stolen login behaving like a machine; plus guardrails that score LLM output (pass / fail / review), Atlas to identify AI agents from a User-Agent, Beacon to check whether a site is reachable by agents, and Preflight to check a Solana transaction or an x402 payment before signing.",
   "license": "MIT",
   "type": "module",
