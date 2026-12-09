@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.overwing/mcp",
   "title": "Overwing",
-  "description": "Radar swarm defense detects coordinated agents and a stolen login on shared stores; plus guardrails.",
+  "description": "Radar agent swarm defense: finds coordinated agents and a stolen login on shared stores; guardrails.",
   "repository": {
     "url": "https://github.com/frod27/overwing-mcp",
     "source": "github"
