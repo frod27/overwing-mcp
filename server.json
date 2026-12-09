@@ -2,26 +2,26 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.overwing/mcp",
   "title": "Overwing",
-  "description": "Guardrails for LLM output: pass / fail / review verdicts and one recommended action. Hosted or npm.",
+  "description": "Radar swarm defense detects coordinated agents and a stolen login on shared stores; plus guardrails.",
   "repository": {
     "url": "https://github.com/frod27/overwing-mcp",
     "source": "github"
   },
   "websiteUrl": "https://overwing.ai",
-  "version": "0.16.1",
+  "version": "0.17.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "overwing-mcp",
-      "version": "0.16.1",
+      "version": "0.17.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "OVERWING_API_KEY",
-          "description": "Overwing organization key (ow_live_...). Optional: evaluate and atlas_lookup work without it, 10 a day each. Needed for higher limits and rule sets. Get one at https://overwing.ai/login or POST https://overwing.ai/api/v1/signup",
+          "description": "Overwing organization key (ow_live_...). Optional: evaluate and atlas_lookup work without it, 10 a day each. Needed for higher limits, rule sets and the fifteen radar_ tools (a key of scope swarm may send events, one of scope respond may report responses, the rest need a full key). Get one at https://overwing.ai/login or POST https://overwing.ai/api/v1/signup",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

@@ -9,7 +9,7 @@ This covers the `overwing-mcp` package and the Overwing service at overwing.ai. 
 ## What this package does
 
 - Runs locally over stdio, started by your MCP client.
-- Reads three environment variables: `OVERWING_API_KEY`, `OVERWING_AGENT_KEY`, `OVERWING_BASE_URL`.
+- Reads two environment variables: `OVERWING_API_KEY`, `OVERWING_BASE_URL`.
 - Makes HTTPS requests to the Overwing API (`https://overwing.ai` unless `OVERWING_BASE_URL` says otherwise) and to no other host.
 - Reads no files and runs no commands.
 - Has two runtime dependencies: `@modelcontextprotocol/sdk` and `zod`.
