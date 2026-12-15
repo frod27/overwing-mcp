@@ -1,7 +1,7 @@
 /**
  * The whole list of tools, and what every tool does with an id before it reaches a path.
  *
- * As in radar.test.mjs, the built server (dist/index.js) is started over stdio and pointed at an API that runs
+ * As in harrier.test.mjs, the built server (dist/index.js) is started over stdio and pointed at an API that runs
  * inside this test on 127.0.0.1. Nothing here reaches overwing.ai or any other host.
  */
 import assert from "node:assert/strict";
@@ -73,7 +73,7 @@ describe("the tools this package offers", () => {
     assert.equal(tools.length, 45);
     assert.equal(new Set(tools.map((t) => t.name)).size, 45);
     assert.deepEqual(tools.filter((t) => t.name.startsWith("tower_")).map((t) => t.name), []);
-    assert.equal(tools.filter((t) => t.name.startsWith("radar_")).length, 15);
+    assert.equal(tools.filter((t) => t.name.startsWith("harrier_")).length, 15);
     for (const said of [client.getInstructions(), ...tools.map((t) => `${t.title} ${t.description}`)]) assert.doesNotMatch(said, /tower|OVERWING_AGENT_KEY|legacy system/i);
     assert.doesNotMatch(readFileSync(new URL("../src/index.ts", import.meta.url), "utf8"), /tower|AGENT_KEY/i);
   });
@@ -89,11 +89,11 @@ describe("an id is checked before it reaches a path", () => {
     ["beacon_report", "id", "bcn_AbCdEfGh01234567", "GET", "/api/v1/beacon/checks/bcn_AbCdEfGh01234567"],
     ["preflight_verdict", "id", "pfc_AbCdEfGh01234567", "GET", "/api/v1/preflight/checks/pfc_AbCdEfGh01234567"],
     ["preflight_report", "id", "pfc_AbCdEfGh01234567", "POST", "/api/v1/preflight/checks/pfc_AbCdEfGh01234567/reports", { signature: "5".repeat(88) }],
-    ["radar_get_incident", "id", "swi_AbCdEfGhIj0123456789", "GET", "/api/v1/swarm/incidents/swi_AbCdEfGhIj0123456789"],
-    ["radar_close_incident", "id", "swi_AbCdEfGhIj0123456789", "POST", "/api/v1/swarm/incidents/swi_AbCdEfGhIj0123456789/close"],
-    ["radar_list_responses", "id", "swi_AbCdEfGhIj0123456789", "GET", "/api/v1/swarm/incidents/swi_AbCdEfGhIj0123456789/responses"],
-    ["radar_report_response", "id", "swi_AbCdEfGhIj0123456789", "POST", "/api/v1/swarm/incidents/swi_AbCdEfGhIj0123456789/responses", { action: "revoke_identity", target: "agent-17", status: "done" }],
-    ["radar_retire_decoy", "id", "swd_AbCdEfGhIj0123456789", "DELETE", "/api/v1/swarm/decoys/swd_AbCdEfGhIj0123456789"],
+    ["harrier_get_incident", "id", "swi_AbCdEfGhIj0123456789", "GET", "/api/v1/swarm/incidents/swi_AbCdEfGhIj0123456789"],
+    ["harrier_close_incident", "id", "swi_AbCdEfGhIj0123456789", "POST", "/api/v1/swarm/incidents/swi_AbCdEfGhIj0123456789/close"],
+    ["harrier_list_responses", "id", "swi_AbCdEfGhIj0123456789", "GET", "/api/v1/swarm/incidents/swi_AbCdEfGhIj0123456789/responses"],
+    ["harrier_report_response", "id", "swi_AbCdEfGhIj0123456789", "POST", "/api/v1/swarm/incidents/swi_AbCdEfGhIj0123456789/responses", { action: "revoke_identity", target: "agent-17", status: "done" }],
+    ["harrier_retire_decoy", "id", "swd_AbCdEfGhIj0123456789", "DELETE", "/api/v1/swarm/decoys/swd_AbCdEfGhIj0123456789"],
   ];
 
   it("no tool takes an empty id, \".\" or \"..\", and none of them sends anything when given one", async () => {
@@ -153,7 +153,7 @@ describe("an id is checked before it reaches a path", () => {
     assert.doesNotMatch(source, /`\/api\/v1\/[^`]*\/\$\{/);
     assert.doesNotMatch(source, /[^a-zA-Z]api\("[A-Z]+", "[^"]*\{/);
     // Every tool with a placeholder in its route is in the table above.
-    const routes = [...source.matchAll(/(?:apiAt|radar)\("([A-Z]+)", "([^"]*\{[a-z]+\}[^"]*)"/g)].map((m) => `${m[1]} ${m[2].replace(/\{[a-z]+\}/, "*")}`).sort();
+    const routes = [...source.matchAll(/(?:apiAt|harrier)\("([A-Z]+)", "([^"]*\{[a-z]+\}[^"]*)"/g)].map((m) => `${m[1]} ${m[2].replace(/\{[a-z]+\}/, "*")}`).sort();
     assert.deepEqual(routes, WITH_AN_ID.map(([, , good, method, url]) => `${method} ${url.replace(good, "*")}`).sort());
   });
 });

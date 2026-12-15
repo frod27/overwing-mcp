@@ -1,8 +1,8 @@
 {
-  "note": "Answers of the five routes that read what Radar found, each in full and as the server's own code makes it compact (src/lib/swarm/compact.ts of the API, 2026-12-09): compactAnswer, compactIncidents, compactIncident. The full answers are made up; the compact ones were computed from them, not written by hand.",
+  "note": "Answers of the five routes that read what Harrier found, each in full and as the server's own code makes it compact (src/lib/swarm/compact.ts of the API, 2026-12-09): compactAnswer, compactIncidents, compactIncident. The full answers are made up; the compact ones were computed from them, not written by hand.",
   "status": {
     "full": {
-      "product": "Overwing Radar",
+      "product": "Overwing Harrier",
       "events_this_month": 12,
       "monitoring": {
         "active": false,
@@ -38,7 +38,7 @@
       ]
     },
     "compact": {
-      "product": "Overwing Radar",
+      "product": "Overwing Harrier",
       "events_this_month": 12,
       "monitoring": {
         "active": false
@@ -125,7 +125,7 @@
           "enforced": false,
           "responses": [],
           "contained_in_seconds": null,
-          "url": "https://overwing.ai/dashboard/radar/swi_AbCdEfGhIj0123456789",
+          "url": "https://overwing.ai/dashboard/harrier/swi_AbCdEfGhIj0123456789",
           "evidence_count": 1
         },
         {
@@ -153,7 +153,7 @@
           "enforced": false,
           "responses": [],
           "contained_in_seconds": null,
-          "url": "https://overwing.ai/dashboard/radar/swi_ZyXwVuTsRq9876543210",
+          "url": "https://overwing.ai/dashboard/harrier/swi_ZyXwVuTsRq9876543210",
           "evidence_count": 2
         }
       ]
@@ -243,7 +243,7 @@
           "url"
         ],
         "from": "GET /api/v1/swarm/incidents/{id}",
-        "tool": "radar_get_incident"
+        "tool": "harrier_get_incident"
       }
     }
   },
@@ -287,7 +287,7 @@
       "enforced": false,
       "responses": [],
       "contained_in_seconds": null,
-      "url": "https://overwing.ai/dashboard/radar/swi_AbCdEfGhIj0123456789",
+      "url": "https://overwing.ai/dashboard/harrier/swi_AbCdEfGhIj0123456789",
       "webhook": null,
       "timeline": [
         {
@@ -384,7 +384,7 @@
         ]
       },
       "enforced": false,
-      "url": "https://overwing.ai/dashboard/radar/swi_AbCdEfGhIj0123456789",
+      "url": "https://overwing.ai/dashboard/harrier/swi_AbCdEfGhIj0123456789",
       "timeline": {
         "cols": [
           "at",
