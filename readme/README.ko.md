@@ -7,8 +7,8 @@
   </a>
 </p>
 
-<p align="center"><strong>LLM 출력을 위한 가드레일(Guardrails)을 MCP 도구로.</strong><br>
-어떤 텍스트든 안전성과 품질 관점에서 점수를 매기고, <code>pass</code>(통과) / <code>fail</code>(실패) / <code>review</code>(검토 필요) 판정을 보정된 신뢰도와 함께 보통 500 ms 안에 돌려줍니다.</p>
+<p align="center"><strong>Harrier(에이전트 스웜 방어)와 가드레일(Guardrails)을 MCP 도구로.</strong><br>
+Harrier는 에이전트가 공유하는 저장소와 로그인 로그를 지켜보며, 여러 에이전트가 함께 움직이는 정황과 탈취된 로그인 하나가 기계처럼 행동하는 정황을 찾아냅니다. 15개의 도구로 그 결과를 다룰 수 있습니다. 가드레일은 어떤 텍스트든 안전성과 품질 관점에서 점수를 매기고, <code>pass</code>(통과) / <code>fail</code>(실패) / <code>review</code>(검토 필요) 판정을 보정된 신뢰도와 함께 보통 500 ms 안에 돌려줍니다.</p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/overwing-mcp"><img alt="npm" src="https://img.shields.io/npm/v/overwing-mcp?color=0B1220&label=overwing-mcp"></a>

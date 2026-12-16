@@ -7,8 +7,8 @@
   </a>
 </p>
 
-<p align="center"><strong>LLM 出力のためのガードレール（Guardrails）を、MCP ツールとして。</strong><br>
-任意のテキストを安全性と品質の観点でスコアリングし、<code>pass</code>（合格）/ <code>fail</code>（不合格）/ <code>review</code>（要確認）の判定を、較正済みの信頼度とともに、通常 500 ms 未満で返します。</p>
+<p align="center"><strong>Harrier（エージェントスウォーム防御）とガードレール（Guardrails）を、MCP ツールとして。</strong><br>
+Harrier は、エージェントが共有するストアとサインインログを監視し、複数のエージェントが連携して動いている兆候や、盗まれた 1 つのログインが機械のように振る舞っている兆候を見つけます。15 個のツールでその結果を扱えます。ガードレールは、任意のテキストを安全性と品質の観点でスコアリングし、<code>pass</code>（合格）/ <code>fail</code>（不合格）/ <code>review</code>（要確認）の判定を、較正済みの信頼度とともに、通常 500 ms 未満で返します。</p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/overwing-mcp"><img alt="npm" src="https://img.shields.io/npm/v/overwing-mcp?color=0B1220&label=overwing-mcp"></a>

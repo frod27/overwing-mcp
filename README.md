@@ -7,8 +7,8 @@
   </a>
 </p>
 
-<p align="center"><strong>Guardrails for LLM output, as MCP tools.</strong><br>
-Score any text for safety and quality. Get <code>pass</code> / <code>fail</code> / <code>review</code> verdicts with calibrated confidence, usually in under 500 ms.</p>
+<p align="center"><strong>Harrier agent swarm defense and guardrails, as MCP tools.</strong><br>
+<a href="#harrier-tools">Harrier</a> watches the stores your agents share and your sign-in logs for agents acting together, and for one stolen login behaving like a machine; fifteen tools let an agent work with what it finds. Guardrails score any text for safety and quality: <code>pass</code> / <code>fail</code> / <code>review</code> verdicts with calibrated confidence, usually in under 500 ms.</p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/overwing-mcp"><img alt="npm" src="https://img.shields.io/npm/v/overwing-mcp?color=0B1220&label=overwing-mcp"></a>

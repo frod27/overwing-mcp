@@ -7,8 +7,8 @@
   </a>
 </p>
 
-<p align="center"><strong>把大模型输出的护栏（Guardrails）做成 MCP 工具。</strong><br>
-为任意文本做安全与质量方面的评分，通常在 500 毫秒内返回 <code>pass</code>（通过）/ <code>fail</code>（不通过）/ <code>review</code>（需复核）判定，并附带经过校准的置信度。</p>
+<p align="center"><strong>把 Harrier（智能体集群防御）和大模型输出的护栏（Guardrails）做成 MCP 工具。</strong><br>
+Harrier 监视智能体共享的存储和登录日志，发现多个智能体协同行动，以及某个被盗的登录身份表现得像机器的情况；15 个工具用来处理它的发现。护栏为任意文本做安全与质量方面的评分，通常在 500 毫秒内返回 <code>pass</code>（通过）/ <code>fail</code>（不通过）/ <code>review</code>（需复核）判定，并附带经过校准的置信度。</p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/overwing-mcp"><img alt="npm" src="https://img.shields.io/npm/v/overwing-mcp?color=0B1220&label=overwing-mcp"></a>
